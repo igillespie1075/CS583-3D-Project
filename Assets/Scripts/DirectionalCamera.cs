@@ -1,5 +1,5 @@
-using System;
 using UnityEngine;
+using System;
 using UnityEngine.InputSystem;
 
 public class DirectionalCamera : MonoBehaviour
