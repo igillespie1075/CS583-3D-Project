@@ -8,4 +8,4 @@ We can possibly add powerups like faster reload, health, or infinite ammo.
 The last level could be a boss fight where you have to shoot the boss while staying out of obstacles.
 
 Team Roles: Ian and Natalie will work on player controls and future gameplay additions, Jonathan will work
-on target movement code, Isha will work on enemy projectile code. Everyone will work on art, audio, and level/scene creation.   
+on target movement and variant code, Isha will work on enemy projectile code. Everyone will work on art, audio, and level/scene creation.   
