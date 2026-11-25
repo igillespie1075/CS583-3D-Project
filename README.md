@@ -1,3 +1,5 @@
+Game Name: Gun Game (working title)
+
 Group Members: Natalie Petersen, Isha Shekhar, Jonathan Clemente, Ian Gillespie
 
 General Concepts: An FPS, you shoot moving or randomly appearing targets and you have
