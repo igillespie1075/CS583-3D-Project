@@ -7,9 +7,10 @@
 UserSettings/
 
 .vs/
-.vscode/
 .idea/
 
 *.csproj
 *.sln
 *.user
+config.bat
+node_modules
