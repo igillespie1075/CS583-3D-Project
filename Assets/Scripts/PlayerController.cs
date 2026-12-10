@@ -3,10 +3,15 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    private float horizontalInput;
+    private float upInput;
     public Animator anim;
     public Rigidbody projectilePrefab;
+    private Rigidbody rb;
     public Transform muzzle;
     public float speed = 20f;
+    public float moveSpeed = 2f;
+    public float jumpForce = 2f;
     private float destroyProjectile = 20f;
     public bool hasPower1 = false;
     public bool hasPower2 = false;
@@ -21,12 +26,15 @@ public class PlayerController : MonoBehaviour
     {
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+        rb = GetComponent<Rigidbody>();
     }
     // Update is called once per frame
     void Update()
     {
+        horizontalInput = Input.GetAxis("Horizontal");
+        upInput = Input.GetAxis("Vertical");
 
-       
+
         if (Input.GetKeyDown(KeyCode.R) && bullets == 0 && !hasPower1)
         {
             anim.Play("Reload");
@@ -83,14 +91,26 @@ public class PlayerController : MonoBehaviour
 
         }
 
+        if (Input.GetButtonDown("Jump"))
+        {
+            
+            rb.linearVelocity = new Vector2(-rb.linearVelocity.x, jumpForce);                
+            
+        }
+
 
 
 
     }
 
-    
 
-    
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = new Vector3(horizontalInput * moveSpeed, rb.linearVelocity.y);
+    }
+
+
+
 }
 
 
