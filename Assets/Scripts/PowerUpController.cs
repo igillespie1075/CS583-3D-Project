@@ -9,6 +9,7 @@ public class PowerUpController : MonoBehaviour
     private float spawnTimer = 4f;
     public bool power2 = false;
     public bool power1 = false;
+    public bool health = false;
 
    
 
@@ -38,6 +39,11 @@ public class PowerUpController : MonoBehaviour
         {
             transform.Translate(Vector3.left * speed * Time.deltaTime);
         }
+        else if (health)
+        {
+            transform.Translate(Vector3.up * speed * Time.deltaTime);
+
+        }
 
     }
 
@@ -56,6 +62,13 @@ public class PowerUpController : MonoBehaviour
             {
                 playerController.hasPower2 = true;
             }
+
+            if (health)
+            {
+                playerController.lives += 1;
+            }
+
+
 
             Destroy(gameObject);
 

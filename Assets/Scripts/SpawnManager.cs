@@ -7,10 +7,15 @@ public class SpawnManager : MonoBehaviour
     public GameObject targetPre;
     public GameObject infiniteAmmoPre;
     public GameObject fastReloadPre;
+    public GameObject healthPre;
+    public GameObject[] obstacles;
 
     public Transform[] spawns;
     public Transform infAmmoSpawn;
     public Transform fastReloadSpawn;
+    public Transform healthSpawn;
+    public Transform horizontalObstacleSpawn;
+    public Transform verticalObstacleSpawn;
 
     public float infiniteAmmoTimer = 30f;
     public bool infTimeUp = false;
@@ -18,7 +23,15 @@ public class SpawnManager : MonoBehaviour
     public float fastReloadTimer = 10f;
     public bool fastReloadTimeUp = false;
 
+    public float healthTimer = 15f;
+    public bool healthTimeUp = false;
+
+    public float minSpawnTime = 3f;
+    public float maxSpawnTime = 6.3f;
+
     public float spawnDelay = 0.6f;
+
+    private GameManager gameManager;
 
 
 
@@ -28,44 +41,69 @@ public class SpawnManager : MonoBehaviour
     {
         availableSpawnPoints.AddRange(spawns);
         StartCoroutine(SpawnTargets());
+        StartCoroutine(SpawnObstacles());
+
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
 
     void Update()
     {
-        if (infiniteAmmoTimer > 0)
+        if (GameManager.isGameActive)
         {
-            infiniteAmmoTimer -= Time.deltaTime;
-        }
-        else
-        {
-            infTimeUp = true;
-        }       
+            if (infiniteAmmoTimer > 0)
+            {
+                infiniteAmmoTimer -= Time.deltaTime;
+            }
+            else
+            {
+                infTimeUp = true;
+            }
 
-        if (infTimeUp)
-        {
-            GameObject spawnedPowerUp = Instantiate(infiniteAmmoPre, infAmmoSpawn.position, infAmmoSpawn.rotation);
-            infTimeUp = false;
-            infiniteAmmoTimer = 30f;
-            PowerUpController powerUpController = spawnedPowerUp.GetComponent<PowerUpController>();
-            powerUpController.power2 = true;
-        }
+            if (infTimeUp)
+            {
+                GameObject spawnedPowerUp = Instantiate(infiniteAmmoPre, infAmmoSpawn.position, infAmmoSpawn.rotation);
+                infTimeUp = false;
+                infiniteAmmoTimer = 30f;
+                PowerUpController powerUpController = spawnedPowerUp.GetComponent<PowerUpController>();
+                powerUpController.power2 = true;
+            }
 
-        if (fastReloadTimer > 0)
-        {
-            fastReloadTimer -= Time.deltaTime;
-        }
-        else
-        {
-            fastReloadTimeUp = true;
-        }
+            if (fastReloadTimer > 0)
+            {
+                fastReloadTimer -= Time.deltaTime;
+            }
+            else
+            {
+                fastReloadTimeUp = true;
+            }
 
-        if (fastReloadTimeUp)
-        {
-            GameObject spawnedPowerUp = Instantiate(fastReloadPre, fastReloadSpawn.position, fastReloadSpawn.rotation);
-            fastReloadTimeUp = false;
-            fastReloadTimer = 30f;
-            PowerUpController powerUpController = spawnedPowerUp.GetComponent<PowerUpController>();
-            powerUpController.power1 = true;
+            if (fastReloadTimeUp)
+            {
+                GameObject spawnedPowerUp = Instantiate(fastReloadPre, fastReloadSpawn.position, fastReloadSpawn.rotation);
+                fastReloadTimeUp = false;
+                fastReloadTimer = 30f;
+                PowerUpController powerUpController = spawnedPowerUp.GetComponent<PowerUpController>();
+                powerUpController.power1 = true;
+            }
+
+            if (healthTimer > 0)
+            {
+                healthTimer -= Time.deltaTime;
+            }
+            else
+            {
+                healthTimeUp = true;
+            }
+
+            if (healthTimeUp)
+            {
+                GameObject spawnedPowerUp = Instantiate(healthPre, healthSpawn.position, healthSpawn.rotation);
+                healthTimeUp = false;
+                healthTimer = 15f;
+                PowerUpController powerUpController = spawnedPowerUp.GetComponent<PowerUpController>();
+                powerUpController.health = true;
+            }
+
         }
     }
 
@@ -75,10 +113,34 @@ public class SpawnManager : MonoBehaviour
         {
             yield return new WaitForSeconds(spawnDelay);
 
-            SpawnTarget();
+            if (GameManager.isGameActive)
+            {
+                SpawnTarget();
+            }
         }
-    }   
-    
+    }
+
+    IEnumerator SpawnObstacles()
+    {
+        while (true)
+        {
+            float waitTime = Random.Range(minSpawnTime, maxSpawnTime);
+            yield return new WaitForSeconds(waitTime);
+            int randomIndex = Random.Range(0, obstacles.Length);
+            if(randomIndex == 0 && GameManager.isGameActive)
+            {
+                //Instantiate(obstacles[randomIndex], new Vector3(.69f, .51f, -2.65345f), horizontalObstacleSpawn.rotation);
+                Instantiate(obstacles[randomIndex], horizontalObstacleSpawn.position, horizontalObstacleSpawn.rotation);
+
+            }
+            else if (randomIndex == 1 && GameManager.isGameActive)
+            {
+                //Instantiate(obstacles[randomIndex], new Vector3(0.316f, 1.851f, -2.964f), verticalObstacleSpawn.rotation);
+                Instantiate(obstacles[randomIndex], verticalObstacleSpawn.position, verticalObstacleSpawn.rotation);
+            }
+        }
+    }
+
     void SpawnTarget()
     {
         if (availableSpawnPoints.Count == 0)

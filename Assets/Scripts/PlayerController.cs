@@ -18,8 +18,12 @@ public class PlayerController : MonoBehaviour
     public bool canShoot = true;
     private float power1Time = 15f;
     private float power2Time = 10f;
+    private GameManager gameManager;
+    private bool isJumping = false;
 
-    public int bullets = 6; 
+    public int bullets = 6;
+    public int maxHealth = 3;
+    public int lives = 3;
 
     // Start is called before the first frame update
     void Start()
@@ -27,74 +31,84 @@ public class PlayerController : MonoBehaviour
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
         rb = GetComponent<Rigidbody>();
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
     // Update is called once per frame
     void Update()
     {
-        horizontalInput = Input.GetAxis("Horizontal");
-        upInput = Input.GetAxis("Vertical");
+        if (GameManager.isGameActive)
+        {
+            horizontalInput = Input.GetAxis("Horizontal");
+            upInput = Input.GetAxis("Vertical");
 
 
-        if (Input.GetKeyDown(KeyCode.R) && bullets == 0 && !hasPower1)
-        {
-            anim.Play("Reload");
-        }
-        else if(Input.GetKeyDown(KeyCode.R) && bullets == 0 && hasPower1)
-        {
-            anim.Play("FastReload");
-        }
-        if (Input.GetButtonDown("Fire1") && canShoot && !hasPower2)
-        {
-            anim.Play("Shoot");
-            bullets -= 1;
-            canShoot = false;
-            Rigidbody projectile = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
-            projectile.linearVelocity = muzzle.forward * speed;
-            Destroy(projectile.gameObject, 2f);
+            if (Input.GetKeyDown(KeyCode.R) && bullets == 0 && !hasPower1)
+            {
+                anim.Play("Reload");
+            }
+            else if (Input.GetKeyDown(KeyCode.R) && bullets == 0 && hasPower1)
+            {
+                anim.Play("FastReload");
+            }
+            if (Input.GetButtonDown("Fire1") && canShoot && !hasPower2)
+            {
+                anim.Play("Shoot");
+                bullets -= 1;
+                canShoot = false;
+                Rigidbody projectile = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
+                projectile.linearVelocity = muzzle.forward * speed;
+                Destroy(projectile.gameObject, 2f);
 
-        }
-        else if(Input.GetButtonDown("Fire1") && hasPower2)
-        {
-            anim.Play("ShootFast");
-            Rigidbody projectile = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
-            projectile.linearVelocity = muzzle.forward * speed;
-            Destroy(projectile.gameObject, 2f);
-        }
+            }
+            else if (Input.GetButtonDown("Fire1") && hasPower2)
+            {
+                anim.Play("ShootFast");
+                Rigidbody projectile = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
+                projectile.linearVelocity = muzzle.forward * speed;
+                Destroy(projectile.gameObject, 2f);
+            }
 
-        if(bullets == 0)
-        {
-            canShoot = false; 
-        }
+            if (bullets == 0)
+            {
+                canShoot = false;
+            }
 
-        if (hasPower1)
-        {
-            power1Time -= Time.deltaTime;
-        }
+            if (hasPower1)
+            {
+                power1Time -= Time.deltaTime;
+            }
 
-        if(power1Time <= 0)
-        {
-            hasPower1 = false;
-            power1Time = 10f;
-        }
+            if (power1Time <= 0)
+            {
+                hasPower1 = false;
+                power1Time = 15f;
+            }
 
-        if (hasPower2)
-        {
-            anim.SetBool("FastGun", true);
-            power2Time -= Time.deltaTime;
-        }
-        if(power2Time <= 0)
-        {
-            anim.SetBool("FastGun", false);
-            anim.SetBool("NormalGun", true);
-            hasPower2 = false;
-            power2Time = 10f;
+            if (hasPower2)
+            {
+                anim.SetBool("FastGun", true);
+                power2Time -= Time.deltaTime;
+            }
+            if (power2Time <= 0)
+            {
+                anim.SetBool("FastGun", false);
+                anim.SetBool("NormalGun", true);
+                hasPower2 = false;
+                power2Time = 10f;
 
-        }
+            }
 
-        if (Input.GetButtonDown("Jump"))
+            if (Input.GetButtonDown("Jump") && !isJumping)
+            {
+                isJumping = true;
+                rb.linearVelocity = new Vector3(-rb.linearVelocity.x, jumpForce);
+
+            }
+        }      
+
+        if(lives <= 0)
         {
-            
-            rb.linearVelocity = new Vector2(-rb.linearVelocity.x, jumpForce);                
+            gameManager.EnableRestartMenu();
             
         }
 
@@ -106,7 +120,25 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = new Vector3(horizontalInput * moveSpeed, rb.linearVelocity.y);
+        if (GameManager.isGameActive)
+        {
+            rb.linearVelocity = new Vector3(horizontalInput * moveSpeed, rb.linearVelocity.y);
+
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isJumping = false;
+        }
+
+        else if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            Destroy(collision.gameObject);
+            lives -= 1;
+        }
     }
 
 

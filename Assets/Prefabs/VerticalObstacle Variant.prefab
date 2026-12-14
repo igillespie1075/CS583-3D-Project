@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8154964859157845009
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3995234365150009618, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bf9af708e1210544988961b8dd919236, type: 2}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.361
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.989
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.688
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.70469934
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.013697341
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.006883923
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7093405
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -0.547
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -1.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111383875039672271, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90.384
+      objectReference: {fileID: 0}
+    - target: {fileID: 4716442057958041943, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+      propertyPath: m_Name
+      value: VerticalObstacle Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}

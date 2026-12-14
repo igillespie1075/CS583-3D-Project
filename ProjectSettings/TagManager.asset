@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Bullet
   - PowerUp2
+  - Ground
+  - Obstacle
   layers:
   - Default
   - TransparentFX
