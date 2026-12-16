@@ -8,28 +8,43 @@ public class GameManager : MonoBehaviour
     private int targetsNeeded = 30;
     private bool goalHit = false;
     public bool timeUp;
-    public static bool isGameActive = true;
+    public static bool isGameActive;
     public GameObject startScreen;
     public GameObject restartScreen;
     public GameObject bulletUI;
     public GameObject targetDestroyedUI;
     public GameObject timerUI;
     public GameObject targetsNeededUI;
+    public AudioSource audioSource;
+    public AudioClip soapDeath;
+    private bool soundPlayed = false;
+
 
     void Start()
     {
-        isGameActive = true;            
+        isGameActive = true;
 
     }
     void Update()
     {
-        if (timeUp && targetsDestroyed != targetsNeeded)
+        Scene scene = SceneManager.GetActiveScene();
+        if (timeUp && targetsDestroyed != targetsNeeded && !soundPlayed )
         {
+            audioSource.PlayOneShot(soapDeath);
+            soundPlayed = true;
             EnableRestartMenu();
         }
-        if (targetsDestroyed == targetsNeeded)
+        if (targetsDestroyed == targetsNeeded && scene.name == "FirstLevel")
         {
             SceneManager.LoadScene("SecondLevel");
+        }
+        else if (targetsDestroyed == targetsNeeded && scene.name == "SecondLevel")
+        {
+            SceneManager.LoadScene("ThirdLevel");
+        }
+        else if (targetsDestroyed == targetsNeeded && scene.name == "ThirdLevel")
+        {
+            SceneManager.LoadScene("FourthLevel");
         }
     }
 
@@ -51,11 +66,11 @@ public class GameManager : MonoBehaviour
 
     public void EnableRestartMenu()
     {
+        audioSource.loop = false;
         restartScreen.SetActive(true);
         isGameActive = false;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
-        restartScreen.SetActive(true);
         bulletUI.SetActive(false);
         targetDestroyedUI.SetActive(false);
         timerUI.SetActive(false);

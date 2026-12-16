@@ -15,6 +15,8 @@ public class TargetController : MonoBehaviour
 
     private GameObject manager;
     private GameManager gameManager;
+    public AudioSource audioSource;
+    public AudioClip destroyed;
 
     
 
@@ -62,6 +64,7 @@ public class TargetController : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         gameManager.targetsDestroyed += 1;
+        AudioSource.PlayClipAtPoint(destroyed, transform.position);
         Debug.Log("targetdes");
         if (collision.gameObject.CompareTag("Bullet"))
         {

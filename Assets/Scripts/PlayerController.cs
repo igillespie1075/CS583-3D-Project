@@ -20,6 +20,17 @@ public class PlayerController : MonoBehaviour
     private float power2Time = 10f;
     private GameManager gameManager;
     private bool isJumping = false;
+    public AudioSource audioSource;
+    public AudioSource audioSource2;
+    public AudioSource audioSource3;
+    public AudioClip gunSound;
+    public AudioClip reloadSound;
+    public AudioClip deathSoap;
+    public AudioClip hitSound;
+
+    private bool soundPlayed = false;
+
+
 
     public int bullets = 6;
     public int maxHealth = 3;
@@ -27,9 +38,7 @@ public class PlayerController : MonoBehaviour
 
     // Start is called before the first frame update
     void Start()
-    {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+    {        
         rb = GetComponent<Rigidbody>();
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
@@ -45,27 +54,31 @@ public class PlayerController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.R) && bullets == 0 && !hasPower1)
             {
                 anim.Play("Reload");
+                audioSource3.PlayOneShot(reloadSound);
             }
             else if (Input.GetKeyDown(KeyCode.R) && bullets == 0 && hasPower1)
             {
                 anim.Play("FastReload");
+                audioSource2.PlayOneShot(reloadSound);
             }
             if (Input.GetButtonDown("Fire1") && canShoot && !hasPower2)
             {
                 anim.Play("Shoot");
+                audioSource.PlayOneShot(gunSound);
                 bullets -= 1;
                 canShoot = false;
                 Rigidbody projectile = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
                 projectile.linearVelocity = muzzle.forward * speed;
-                Destroy(projectile.gameObject, 2f);
+                Destroy(projectile.gameObject, 0.5f);
 
             }
             else if (Input.GetButtonDown("Fire1") && hasPower2)
             {
                 anim.Play("ShootFast");
+                audioSource.PlayOneShot(gunSound);
                 Rigidbody projectile = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
                 projectile.linearVelocity = muzzle.forward * speed;
-                Destroy(projectile.gameObject, 2f);
+                Destroy(projectile.gameObject, 0.5f);
             }
 
             if (bullets == 0)
@@ -106,8 +119,10 @@ public class PlayerController : MonoBehaviour
             }
         }      
 
-        if(lives <= 0)
+        if(lives <= 0 && !soundPlayed)
         {
+            audioSource3.PlayOneShot(deathSoap);
+            soundPlayed = true;
             gameManager.EnableRestartMenu();
             
         }
@@ -136,6 +151,7 @@ public class PlayerController : MonoBehaviour
 
         else if (collision.gameObject.CompareTag("Obstacle"))
         {
+            audioSource3.PlayOneShot(hitSound);
             Destroy(collision.gameObject);
             lives -= 1;
         }

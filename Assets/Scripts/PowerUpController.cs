@@ -10,8 +10,11 @@ public class PowerUpController : MonoBehaviour
     public bool power2 = false;
     public bool power1 = false;
     public bool health = false;
+    public AudioSource audioSource;
+    public AudioClip powerUpSound;
 
-   
+
+
 
 
 
@@ -53,6 +56,8 @@ public class PowerUpController : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Bullet"))
         {
+            AudioSource.PlayClipAtPoint(powerUpSound, transform.position);
+
             if (power1)
             {
                 playerController.hasPower1 = true;
