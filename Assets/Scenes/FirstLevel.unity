@@ -2174,9 +2174,7 @@ MonoBehaviour:
   infiniteAmmoPre: {fileID: 3745368628436969960, guid: 5963e032a4c7c60479ec7a7c5732ed08, type: 3}
   fastReloadPre: {fileID: 3745368628436969960, guid: 5963e032a4c7c60479ec7a7c5732ed08, type: 3}
   healthPre: {fileID: 2793329185218709116, guid: d71f1fadb891d454aa9dc8081d58c6b2, type: 3}
-  obstacles:
-  - {fileID: 1606459402346642525, guid: 4dc4cab88cf9d2f459628026ae6e5077, type: 3}
-  - {fileID: 4716442057958041943, guid: 59bd8ae43796ffa4b9ad676f2410287b, type: 3}
+  obstacles: []
   spawns:
   - {fileID: 1393862202}
   - {fileID: 504587929}
@@ -2850,6 +2848,7 @@ MonoBehaviour:
   timeUp: 0
   startScreen: {fileID: 1961608846}
   restartScreen: {fileID: 174568936}
+  winScreen: {fileID: 0}
   bulletUI: {fileID: 669478496}
   targetDestroyedUI: {fileID: 734186516}
   timerUI: {fileID: 1307718720}
