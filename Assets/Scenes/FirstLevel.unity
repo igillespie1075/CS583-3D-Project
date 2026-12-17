@@ -2846,7 +2846,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   targetsDestroyed: 0
-  targetsNeeded: 15
+  targetsNeeded: 30
   timeUp: 0
   startScreen: {fileID: 1961608846}
   restartScreen: {fileID: 174568936}
