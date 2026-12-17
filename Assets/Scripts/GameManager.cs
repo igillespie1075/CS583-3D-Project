@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour
     public static bool isGameActive;
     public GameObject startScreen;
     public GameObject restartScreen;
+    public GameObject winScreen;
+
     public GameObject bulletUI;
     public GameObject targetDestroyedUI;
     public GameObject timerUI;
@@ -22,8 +24,21 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        isGameActive = true;
+        if (startScreen.activeSelf)
+        {
+            isGameActive = false;
 
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
+        else
+        {
+            isGameActive = true;
+
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
+
+        }
     }
     void Update()
     {
@@ -34,6 +49,7 @@ public class GameManager : MonoBehaviour
             soundPlayed = true;
             EnableRestartMenu();
         }
+         
         if (targetsDestroyed == targetsNeeded && scene.name == "FirstLevel")
         {
             SceneManager.LoadScene("SecondLevel");
@@ -44,7 +60,7 @@ public class GameManager : MonoBehaviour
         }
         else if (targetsDestroyed == targetsNeeded && scene.name == "ThirdLevel")
         {
-            SceneManager.LoadScene("FourthLevel");
+            EnableWinMenu();
         }
     }
 
@@ -63,11 +79,28 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
     }
+    public void RestartWholeGame()
+    {
+        SceneManager.LoadScene("FirstLevel");
+
+    }
 
     public void EnableRestartMenu()
     {
         audioSource.loop = false;
         restartScreen.SetActive(true);
+        isGameActive = false;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+        bulletUI.SetActive(false);
+        targetDestroyedUI.SetActive(false);
+        timerUI.SetActive(false);
+        targetsNeededUI.SetActive(false);
+    }
+    public void EnableWinMenu()
+    {
+        audioSource.loop = false;
+        winScreen.SetActive(true);
         isGameActive = false;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
